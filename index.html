@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfriIndex: Public Profiles of African and Ethiopian Figures</title>
+<meta name="description" content="Browse curated public profiles of African and Ethiopian athletes, artists, footballers and influencers on AfriIndex.">
+<!-- Remove noindex once the sample data is replaced with real profiles -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AfriIndex">
+<meta property="og:title" content="AfriIndex: Public Profiles of African and Ethiopian Figures">
+<meta property="og:description" content="Curated public profiles of African and Ethiopian athletes, artists, footballers and influencers.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/images/og-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AfriIndex">
+<meta name="twitter:description" content="Public records and digital entities of Africa.">
+<meta name="twitter:image" content="https://example.com/images/og-1200x630.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AfriIndex","url":"https://example.com/",
+"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://example.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
+<script>
+  // Set the theme before first paint to avoid a flash
+  let saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+</script>
+<!-- For production, compile Tailwind instead of using the CDN script -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;700&family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f9fb;--card:#fff;--ink:#17213f;--muted:#55607a;--line:#dce2ec;--accent:#0b6b5d;--mark:#ffd166;color-scheme:light}
+  .dark{--bg:#10162b;--card:#182039;--ink:#eef1f8;--muted:#aab3ca;--line:#2c3656;--accent:#5fd0bd;color-scheme:dark}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans','Noto Sans Ethiopic',sans-serif}
+  .serif{font-family:'Noto Serif',serif}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="border-b border-[var(--line)] bg-[var(--card)]">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <a href="./" class="flex items-center gap-2" aria-label="AfriIndex home">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="var(--accent)"/>
+        <path d="M9 27 18 8l9 19" fill="none" stroke="var(--card)" stroke-width="3.5"/>
+        <path d="M13 21h10" stroke="#ffd166" stroke-width="3.5"/>
+      </svg>
+      <span class="serif text-xl font-bold">AfriIndex</span>
+    </a>
+    <button id="theme" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm sm:order-3">Switch theme</button>
+    <nav aria-label="Main" class="flex w-full justify-between gap-4 text-sm sm:ml-auto sm:w-auto">
+      <a href="./">Home</a><a href="#directory">Directory</a><a href="#categories">Categories</a><a href="#claim">Submit / Claim</a>
+    </nav>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4">
+  <section class="py-8">
+    <h1 class="serif max-w-2xl text-3xl font-bold sm:text-4xl">Verified Public Records &amp; Digital Entities of Africa</h1>
+    <label for="search" class="sr-only">Search by name, discipline or country</label>
+    <input id="search" type="search" placeholder="Search name, discipline or country"
+      class="mt-5 w-full max-w-xl rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 py-3">
+    <p id="stats" class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--muted)]"></p>
+  </section>
+
+  <section id="spotlight" aria-label="Featured spotlight"></section>
+
+  <section id="directory" class="py-8">
+    <h2 id="heading" class="serif text-2xl font-bold">Directory</h2>
+    <div id="categories" class="my-4 flex gap-2 overflow-x-auto pb-1"></div>
+    <p id="status" role="status" class="mb-3 text-sm text-[var(--muted)]">Loading profiles…</p>
+    <ul id="grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    <div class="mt-6 text-center">
+      <button id="more" hidden class="rounded-lg border border-[var(--accent)] px-6 py-3 font-semibold text-[var(--accent)]">Load more</button>
+    </div>
+  </section>
+
+  <section id="claim" class="mb-8 rounded-xl border border-[var(--line)] bg-[var(--card)] p-6 text-center">
+    <h2 class="serif text-xl font-bold">Submit or claim a profile</h2>
+    <p class="my-3 text-[var(--muted)]">Public figures and their managers can add, claim or correct a profile for free.</p>
+    <a href="mailto:claims@example.com?subject=Submit%20or%20claim%20a%20profile" class="inline-block rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-[var(--card)]">Email our team</a>
+  </section>
+</main>
+
+<footer class="border-t border-[var(--line)] px-4 py-6 text-center text-sm text-[var(--muted)]">
+  <p class="mx-auto max-w-2xl">AfriIndex compiles public records from publicly available sources. “Curated” means our editors assembled the profile. “Verified” means the figure or their representative has confirmed it. A listing does not imply endorsement. Profile claiming is free.</p>
+  <p class="mt-2">© <span id="year"></span> AfriIndex</p>
+</footer>
+
+<script>
+const SITE = 'https://example.com';
+const PAGE_SIZE = 12;
+// Matches profile.html?slug=. For Next.js/Vercel use: s => `/profiles/${encodeURIComponent(s)}`
+const profileUrl = s => `profile.html?slug=${encodeURIComponent(s)}`;
+
+// SAMPLE DATA: fictional people. Replace with sourced, real records.
+const row = (id, slug, fullName, knownAs, category, discipline, country, verifiedStatus, primaryStat, featuredRank) => ({
+  id, slug, fullName, knownAs, category, discipline, country, verifiedStatus, primaryStat, featuredRank,
+  image: `images/${slug}.webp`, // 400x400 WebP, under 150KB
+  shortBio: `Sample profile of a ${discipline.toLowerCase()} from ${country}.`,
+  updatedAt: '2026-12-17'
+});
+const profilesAPI = [
+  row(1,'sample-runner','Sample Runner','The Pacer','Athletes','Long-distance runner','Ethiopia','Verified','Sample: 3 national titles',1),
+  row(2,'sample-singer','Sample Singer','Selam S.','Artists','Singer-songwriter','Ethiopia','Curated','Sample: 2 albums',2),
+  row(3,'sample-striker','Sample Striker','Number Nine','Footballers','Forward','Ethiopia','Curated','Sample: 40 goals',3),
+  row(4,'sample-creator','Sample Creator','CreatorET','Influencers','Video creator','Ethiopia','Curated','Sample: 500K followers',4),
+  row(5,'sample-sprinter','Sample Sprinter','Flash','Athletes','Sprinter','Kenya','Curated','Sample: national record',5),
+  row(6,'sample-painter','Sample Painter','Studio SP','Artists','Visual artist','Ghana','Curated','Sample: 12 exhibitions',6)
+];
+
+async function loadProfiles() {
+  /* SUPABASE: enable Row Level Security with a read-only policy. The anon key is public; never use the service key.
+     Add <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"><\/script> in <head>, then:
+     const db = supabase.createClient('https://YOUR.supabase.co', 'YOUR_ANON_KEY');
+     const { data, error } = await db.from('profiles').select('*');
+     if (error) throw error;
+     return data;   // column names must match the keys above
+
+     Plain REST alternative:
+     const res = await fetch('https://YOUR.supabase.co/rest/v1/profiles?select=*',
+       { headers: { apikey: 'YOUR_ANON_KEY' } });
+     if (!res.ok) throw new Error(res.status);
+     return res.json();
+  */
+  return profilesAPI;
+}
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS = ['All','Athletes','Artists','Footballers','Influencers'];
+const params = new URLSearchParams(location.search);
+let all = [], category = CATS.find(c => c.toLowerCase() === params.get('category')) || 'All';
+let query = params.get('q') || '', shown = PAGE_SIZE;
+
+function photo(p, size, lazy) {
+  const initials = p.fullName.split(' ').map(w => w[0]).slice(0, 2).join('');
+  const fallback = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9d3e3"/><text x="200" y="245" text-anchor="middle" font-size="130" fill="#17213f">${esc(initials)}</text></svg>`);
+  return `<img src="${esc(p.image)}" data-fallback="${fallback}" alt="Portrait of ${esc(p.fullName)}" width="400" height="400" ${lazy ? 'loading="lazy"' : ''} decoding="async" class="${size} shrink-0 rounded-xl object-cover">`;
+}
+// Image errors don't bubble, so listen in the capture phase
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.dataset && img.dataset.fallback) { img.src = img.dataset.fallback; delete img.dataset.fallback; }
+}, true);
+
+const badge = s => `<span class="rounded-full border border-[var(--line)] px-2 py-0.5 text-xs ${s === 'Verified' ? 'bg-[var(--accent)] text-[var(--card)]' : ''}">${s === 'Verified' ? '✓ Verified' : 'Curated'}</span>`;
+
+function card(p) {
+  return `<li><a href="${profileUrl(p.slug)}" class="flex h-full gap-3 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3 hover:border-[var(--accent)]">
+    ${photo(p, 'h-20 w-20', true)}
+    <div class="min-w-0"><h3 class="serif font-bold">${esc(p.fullName)}</h3>
+    <p class="text-sm text-[var(--muted)]">${esc(p.discipline || p.category)}, ${esc(p.country)}</p>
+    <p class="my-1 text-sm font-semibold">${esc(p.primaryStat)}</p>${badge(p.verifiedStatus)}</div></a></li>`;
+}
+
+function renderSpotlight() {
+  const p = [...all].sort((a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999))[0];
+  if (!p) return;
+  $('spotlight').innerHTML = `<a href="${profileUrl(p.slug)}" class="flex flex-col gap-4 rounded-2xl bg-[var(--mark)] p-5 text-[#17213f] sm:flex-row sm:items-center">
+    ${photo(p, 'h-32 w-32', false)}
+    <div><p class="text-sm">Featured profile</p><h2 class="serif text-2xl font-bold">${esc(p.fullName)}</h2>
+    <p>${esc(p.shortBio)}</p><p class="mt-2 font-semibold">${esc(p.primaryStat)}</p></div></a>`;
+}
+
+function setMeta() {
+  const title = category === 'All' ? 'AfriIndex: Public Profiles of African and Ethiopian Figures' : `${category} Directory | AfriIndex`;
+  const desc = category === 'All' ? 'Browse curated public profiles of African and Ethiopian athletes, artists, footballers and influencers on AfriIndex.' : `Browse public profiles of African and Ethiopian ${category.toLowerCase()} on AfriIndex.`;
+  const url = SITE + '/' + (category === 'All' ? '' : `?category=${category.toLowerCase()}`);
+  document.title = title;
+  const set = (sel, attr, val) => document.querySelector(sel).setAttribute(attr, val);
+  set('meta[name="description"]', 'content', desc);
+  set('link[rel="canonical"]', 'href', url);
+  set('meta[property="og:title"]', 'content', title);
+  set('meta[property="og:description"]', 'content', desc);
+  set('meta[property="og:url"]', 'content', url);
+  set('meta[name="twitter:title"]', 'content', title);
+  set('meta[name="twitter:description"]', 'content', desc);
+  $('heading').textContent = category === 'All' ? 'Directory' : `${category} directory`;
+}
+
+function setItemList(list) {
+  let tag = $('itemlist');
+  if (!tag) { tag = document.createElement('script'); tag.type = 'application/ld+json'; tag.id = 'itemlist'; document.head.append(tag); }
+  tag.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'ItemList', numberOfItems: list.length,
+    itemListElement: list.map((p, i) => ({ '@type':'ListItem', position: i + 1, name: p.fullName, url: new URL(profileUrl(p.slug), SITE + '/').href })) });
+}
+
+function render() {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = all.filter(p => (category === 'All' || p.category === category) &&
+    words.every(w => [p.fullName, p.knownAs, p.discipline, p.category, p.country].join(' ').toLowerCase().includes(w)));
+  const visible = list.slice(0, shown);
+  $('grid').innerHTML = visible.map(card).join('');
+  $('status').textContent = list.length ? `Showing ${visible.length} of ${list.length} profiles` : 'No profiles match. Try another name or choose All.';
+  $('more').hidden = visible.length >= list.length;
+  $('categories').innerHTML = CATS.map(c => `<button data-cat="${c}" aria-pressed="${c === category}" class="shrink-0 rounded-full border border-[var(--line)] px-4 py-2 text-sm ${c === category ? 'bg-[var(--ink)] text-[var(--bg)]' : 'bg-[var(--card)]'}">${c}</button>`).join('');
+  setItemList(visible);
+}
+
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (category !== 'All') q.set('category', category.toLowerCase());
+  if (query) q.set('q', query);
+  history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+}
+
+$('categories').addEventListener('click', e => {
+  const c = e.target.dataset.cat;
+  if (!c) return;
+  category = c; shown = PAGE_SIZE; setMeta(); render(); syncUrl();
+  $('categories').querySelector(`[data-cat="${c}"]`).focus();
+});
+$('search').addEventListener('input', e => { query = e.target.value.trim(); shown = PAGE_SIZE; render(); syncUrl(); });
+$('more').addEventListener('click', () => { shown += PAGE_SIZE; render(); });
+$('theme').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+});
+
+$('year').textContent = new Date().getFullYear();
+$('search').value = query;
+loadProfiles().then(data => {
+  all = data;
+  // Counts come from the data, so the bar never overstates them
+  const countries = new Set(all.map(p => p.country)).size;
+  $('stats').innerHTML = [`${all.length} profiles`, `${countries} countries`, 'Multi-language ready', 'Schema.org structured'].map(t => `<span>${esc(t)}</span>`).join('');
+  renderSpotlight(); setMeta(); render();
+}).catch(() => { $('status').textContent = 'Profiles could not load. Check your connection and refresh the page.'; });
+</script>
+</body>
+</html>
